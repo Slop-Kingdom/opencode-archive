@@ -1,0 +1,63 @@
+{
+  "name": "opencode-archive",
+  "version": "0.1.0",
+  "description": "OpenCode 2 plugin that archives tool outputs, shell outputs and blobs (images, audio, video, files) before OpenCode deletes them. Hard-links each file into a separate archive so the 7-day cleanup and session deletion cannot remove it, with copy fallback, retention and a lookup tool for the agent. Zero runtime dependencies.",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-v2",
+    "archive",
+    "backup",
+    "data-retention",
+    "tool-output",
+    "shell-output",
+    "blobs",
+    "hard-links",
+    "local-first",
+    "session-history",
+    "ai-agent",
+    "coding-agent"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./server.ts",
+  "exports": {
+    ".": "./server.ts",
+    "./server": "./server.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "server.ts",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Slop-Kingdom/opencode-archive.git"
+  },
+  "homepage": "https://github.com/Slop-Kingdom/opencode-archive#readme",
+  "bugs": {
+    "url": "https://github.com/Slop-Kingdom/opencode-archive/issues"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.3.0",
+    "@types/node": "^22.15.0",
+    "typescript": "^5.9.0"
+  }
+}
