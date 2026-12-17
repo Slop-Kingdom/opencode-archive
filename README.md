@@ -35,6 +35,44 @@ git clone https://github.com/Slop-Kingdom/opencode-archive ~/.config/opencode/pl
 
 or for one project, clone into `.opencode/plugins/opencode-archive`. Restart OpenCode. No `npm install` needed. It starts archiving immediately with the defaults below.
 
+### NixOS and Home Manager
+
+The repository has no flake of its own; use it as a plain source input:
+
+```nix
+# flake.nix
+inputs.opencode-archive = {
+  url = "github:Slop-Kingdom/opencode-archive";
+  flake = false;
+};
+
+# home.nix (pass inputs through extraSpecialArgs)
+xdg.configFile."opencode/plugins/opencode-archive".source = inputs.opencode-archive;
+
+# optional settings, same keys as archive.json below
+xdg.configFile."opencode/archive.json".text = builtins.toJSON {
+  retentionDays = 0;
+};
+```
+
+Run `nix flake update opencode-archive` to move to a newer commit.
+
+### Install with an AI agent
+
+Paste this to your coding agent:
+
+```text
+Install the OpenCode 2 plugin https://github.com/Slop-Kingdom/opencode-archive by following the "Steps for agents" section of its README.
+```
+
+**Steps for agents:**
+
+1. Run `opencode --version`. Stop and tell the user if it is below 2.3.0; OpenCode 1.x plugins use a different API.
+2. If `~/.config/opencode` is a symlink into `/nix/store`, or the user's OpenCode config is managed by Home Manager, do not clone. Add the flake input and `xdg.configFile` lines from the NixOS section to their configuration, show the diff, and tell them to rebuild.
+3. Otherwise run `git clone --depth 1 https://github.com/Slop-Kingdom/opencode-archive ~/.config/opencode/plugins/opencode-archive`. Do not run `npm install`; the plugin has no runtime dependencies.
+4. The defaults archive everything and keep it forever, in `$XDG_DATA_HOME/opencode-archive`. Ask the user whether they want a retention period, a size limit or another folder; if so, write those keys to `~/.config/opencode/archive.json` (see Configure).
+5. Tell the user to restart OpenCode. After the restart the `archive_lookup` tool is available, and new tool and shell outputs appear in the archive folder.
+
 ## Configure
 
 In your OpenCode config:
